@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - User</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/layouts.css">
+</head>
+
+<body>
+    <div class="user-layout">
+        <nav class="user-navbar"></nav>
+
+        <main class="user-main">
+            <div class="user-container">
+                <div class="page-header">
+                    <h2 class="page-title">My Profile</h2>
+                    <p class="page-description">View and update your profile information</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-content">
+                        <form id="profile-form">
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="form-group">
+                                    <label for="fullName" class="form-label">Full Name *</label>
+                                    <input type="text" id="fullName" class="form-input" value="John Doe" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="age" class="form-label">Age *</label>
+                                    <input type="number" id="age" class="form-input" value="35" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="nationalId" class="form-label">National ID *</label>
+                                <input type="text" id="nationalId" class="form-input" value="123456789" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email" class="form-label">Email Address *</label>
+                                <input type="email" id="email" class="form-input" value="john@example.com" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="phoneNumber" class="form-label">Phone Number *</label>
+                                <input type="tel" id="phoneNumber" class="form-input" value="555-1111" required>
+                            </div>
+
+                            <div class="flex gap-3">
+                                <button type="submit" class="btn btn-primary">Update Profile</button>
+                                <button type="button" onclick="window.location.reload()"
+                                    class="btn btn-secondary">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/navigation.js"></script>
+    <script>
+        initUserNavbar();
+
+        document.getElementById('profile-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            alert('Profile updated successfully (demo only)');
+        });
+    </script>
+</body>
+
+</html>

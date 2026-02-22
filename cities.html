@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cities - Super Admin</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/layouts.css">
+</head>
+
+<body>
+    <div class="admin-layout">
+        <aside class="admin-sidebar"></aside>
+
+        <main class="admin-main">
+            <div class="admin-content">
+                <div class="page-header">
+                    <h2 class="page-title">Cities</h2>
+                    <p class="page-description">Manage cities in the system</p>
+                    <div class="page-actions">
+                        <a href="cities-add.html" class="btn btn-primary">Add City</a>
+                    </div>
+                </div>
+
+                <div id="cities-table"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/navigation.js"></script>
+    <script>
+        initSidebar('super-admin');
+
+        // Render cities table
+        const columns = [
+            { key: 'id', label: 'ID' },
+            { key: 'name', label: 'City Name' },
+            {
+                key: 'actions',
+                label: 'Actions',
+                render: (city) => `
+          <div class="table-actions">
+            <a href="cities-edit.html?id=${city.id}" class="btn btn-sm btn-secondary">Edit</a>
+            <button onclick="deleteCity('${city.id}')" class="btn btn-sm btn-destructive">Delete</button>
+          </div>
+        `
+            }
+        ];
+
+        renderTable('cities-table', mockCities, columns);
+
+        function deleteCity(id) {
+            if (confirm('Are you sure you want to delete this city?')) {
+                alert('City deleted (demo only)');
+            }
+        }
+    </script>
+</body>
+
+</html>

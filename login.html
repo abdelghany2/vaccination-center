@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Vaccination System</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/layouts.css">
+</head>
+
+<body>
+    <div class="auth-layout">
+        <div class="auth-container">
+            <div class="auth-header">
+                <h1 class="auth-title">Vaccination System</h1>
+                <p class="auth-subtitle">Manage your vaccinations efficiently</p>
+            </div>
+
+            <div class="card auth-card">
+                <div class="card-header">
+                    <h2 class="card-title">Login</h2>
+                    <p class="card-description">Sign in to your account to continue</p>
+                </div>
+                <div class="card-content">
+                    <form id="login-form" class="auth-form">
+                        <div class="form-group">
+                            <label for="email" class="form-label">Email Address</label>
+                            <input type="email" id="email" class="form-input" placeholder="you@example.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="password" class="form-label">Password</label>
+                            <input type="password" id="password" class="form-input"
+                                placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" required>
+                        </div>
+
+                        <div id="error-message" style="display: none;" class="alert alert-error mb-3">
+                            <div class="alert-content">
+                                <p class="alert-description" id="error-text"></p>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-full" id="submit-btn">
+                            Sign In
+                        </button>
+                    </form>
+
+                    <div class="auth-footer mt-6">
+                        <p class="text-center">
+                            New to vaccination system?
+                            <a href="register.html" class="font-semibold">Create an account</a>
+                        </p>
+                        <p class="text-xs text-center text-muted mt-2">
+                            For Super Admin or Center Admin access, contact your administrator.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/utils.js"></script>
+    <script>
+        // Handle login form submission
+        document.getElementById('login-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const submitBtn = document.getElementById('submit-btn');
+            const errorMessage = document.getElementById('error-message');
+
+            // Disable button and show loading state
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Signing in...';
+            errorMessage.style.display = 'none';
+
+            // Simulate authentication (static UI)
+            setTimeout(() => {
+                // For demo purposes, redirect based on email domain
+                if (email.includes('admin')) {
+                    window.location.href = '../super-admin/dashboard.html';
+                } else if (email.includes('center')) {
+                    window.location.href = '../center-admin/reservations.html';
+                } else {
+                    window.location.href = '../user/home.html';
+                }
+            }, 1000);
+        });
+    </script>
+</body>
+
+</html>

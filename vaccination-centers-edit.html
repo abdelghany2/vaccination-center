@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Vaccination Center - Super Admin</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/layouts.css">
+</head>
+
+<body>
+    <div class="admin-layout">
+        <aside class="admin-sidebar"></aside>
+
+        <main class="admin-main">
+            <div class="admin-content">
+                <div class="page-header">
+                    <h2 class="page-title">Edit Vaccination Center</h2>
+                    <p class="page-description">Update vaccination center information</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-content">
+                        <form id="center-form">
+                            <div class="form-group">
+                                <label for="centerName" class="form-label">Center Name *</label>
+                                <input type="text" id="centerName" class="form-input" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="cityId" class="form-label">City *</label>
+                                <select id="cityId" class="form-select" required>
+                                    <option value="">Select a city</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="address" class="form-label">Address *</label>
+                                <input type="text" id="address" class="form-input" required>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="form-group">
+                                    <label for="phone" class="form-label">Phone *</label>
+                                    <input type="tel" id="phone" class="form-input" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="email" class="form-label">Email *</label>
+                                    <input type="email" id="email" class="form-input" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="capacity" class="form-label">Capacity *</label>
+                                <input type="number" id="capacity" class="form-input" required>
+                            </div>
+
+                            <div class="flex gap-3">
+                                <button type="submit" class="btn btn-primary">Update Center</button>
+                                <a href="vaccination-centers.html" class="btn btn-secondary">Cancel</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/navigation.js"></script>
+    <script>
+        initSidebar('super-admin');
+
+        // Populate cities dropdown
+        const citySelect = document.getElementById('cityId');
+        mockCities.forEach(city => {
+            const option = document.createElement('option');
+            option.value = city.id;
+            option.textContent = city.name;
+            citySelect.appendChild(option);
+        });
+
+        // Load center data
+        const centerId = getQueryParam('id');
+        const center = getCenterById(centerId);
+
+        if (center) {
+            document.getElementById('centerName').value = center.name;
+            document.getElementById('cityId').value = center.city_id;
+            document.getElementById('address').value = center.address;
+            document.getElementById('phone').value = center.phone;
+            document.getElementById('email').value = center.email;
+            document.getElementById('capacity').value = center.capacity;
+        } else {
+            alert('Center not found');
+            window.location.href = 'vaccination-centers.html';
+        }
+
+        document.getElementById('center-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            alert('Center updated successfully (demo only)');
+            window.location.href = 'vaccination-centers.html';
+        });
+    </script>
+</body>
+
+</html>

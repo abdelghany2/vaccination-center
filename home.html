@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home - Vaccination Centers</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/layouts.css">
+</head>
+
+<body>
+  <div class="user-layout">
+    <nav class="user-navbar"></nav>
+
+    <main class="user-main">
+      <div class="user-container">
+        <div class="page-header">
+          <h2 class="page-title">Available Vaccination Centers</h2>
+          <p class="page-description">Choose a center to make your reservation</p>
+        </div>
+
+        <div class="grid grid-cols-1 md-grid-cols-2 lg-grid-cols-3" id="centers-grid">
+          <!-- Centers will be rendered here -->
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script>
+    initUserNavbar();
+
+    // Render centers
+    const centersGrid = document.getElementById('centers-grid');
+
+    mockCenters.forEach(center => {
+      const city = getCityById(center.city_id);
+
+      const centerCard = `
+        <div class="card">
+          <div class="card-content">
+            <h3 class="text-xl font-semibold mb-3">${center.name}</h3>
+            <p class="text-sm text-muted mb-2">
+              <span class="font-medium">City:</span> ${city ? city.name : 'N/A'}
+            </p>
+            <p class="text-sm text-muted mb-2">
+              <span class="font-medium">Address:</span> ${center.address}
+            </p>
+            <p class="text-sm text-muted mb-2">
+              <span class="font-medium">Phone:</span> ${center.phone}
+            </p>
+            <p class="text-sm mb-4" style="color: #2563eb;">
+              <span class="font-medium">Capacity:</span> ${center.capacity} people
+            </p>
+            <a href="reservation-new.html?center_id=${center.id}" class="btn btn-primary btn-full">
+              Make Reservation
+            </a>
+          </div>
+        </div>
+      `;
+
+      centersGrid.innerHTML += centerCard;
+    });
+
+    if (mockCenters.length === 0) {
+      centersGrid.innerHTML = `
+        <div class="empty-state" style="grid-column: 1 / -1;">
+          <p class="empty-state-description">No vaccination centers available</p>
+        </div>
+      `;
+    }
+  </script>
+</body>
+
+</html>

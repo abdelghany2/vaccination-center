@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Users - Super Admin</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/layouts.css">
+</head>
+
+<body>
+    <div class="admin-layout">
+        <aside class="admin-sidebar"></aside>
+
+        <main class="admin-main">
+            <div class="admin-content">
+                <div class="page-header">
+                    <h2 class="page-title">Users</h2>
+                    <p class="page-description">View and manage users</p>
+                </div>
+
+                <div id="users-table"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/navigation.js"></script>
+    <script>
+        initSidebar('super-admin');
+
+        const columns = [
+            { key: 'full_name', label: 'Full Name' },
+            { key: 'email', label: 'Email' },
+            { key: 'phone_number', label: 'Phone' },
+            { key: 'age', label: 'Age' },
+            { key: 'national_id', label: 'National ID' },
+            {
+                key: 'actions',
+                label: 'Actions',
+                render: (user) => `
+          <div class="table-actions">
+            <a href="end-users-detail.html?id=${user.id}" class="btn btn-sm btn-secondary">View Details</a>
+          </div>
+        `
+            }
+        ];
+
+        renderTable('users-table', mockEndUsers, columns);
+    </script>
+</body>
+
+</html>

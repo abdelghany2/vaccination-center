@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vaccination Management System</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/layouts.css">
+</head>
+
+<body>
+    <div class="landing-layout">
+        <div class="landing-container">
+            <div class="landing-header">
+                <h1 class="landing-title">Vaccination Management System</h1>
+                <p class="landing-subtitle">Select your role to preview the interface</p>
+            </div>
+
+            <div class="landing-cards">
+                <!-- Super Admin Card -->
+                <div class="card card-clickable" onclick="navigateTo('super-admin/dashboard.html')">
+                    <div class="card-header">
+                        <h3 class="card-title">Super Admin</h3>
+                        <p class="card-description">Manage centers, vaccines, cities, and users</p>
+                    </div>
+                    <div class="card-content">
+                        <a href="super-admin/dashboard.html" class="btn btn-primary btn-full">Enter as Super Admin</a>
+                    </div>
+                </div>
+
+                <!-- Center Admin Card -->
+                <div class="card card-clickable" onclick="navigateTo('center-admin/reservations.html')">
+                    <div class="card-header">
+                        <h3 class="card-title">Center Admin</h3>
+                        <p class="card-description">Manage reservations and schedules</p>
+                    </div>
+                    <div class="card-content">
+                        <a href="center-admin/reservations.html" class="btn btn-primary btn-full">Enter as Center
+                            Admin</a>
+                    </div>
+                </div>
+
+                <!-- End User Card -->
+                <div class="card card-clickable" onclick="navigateTo('user/home.html')">
+                    <div class="card-header">
+                        <h3 class="card-title">End User</h3>
+                        <p class="card-description">Browse centers, vaccines, and make reservations</p>
+                    </div>
+                    <div class="card-content">
+                        <a href="user/home.html" class="btn btn-primary btn-full">Enter as End User</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="landing-note">
+                <p class="landing-note-title">Note:</p>
+                <p class="landing-note-text">
+                    This is a UI preview using static data. Authentication and database integration will be added later.
+                    You can navigate freely between different roles.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/utils.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Reservations - User</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/layouts.css">
+</head>
+
+<body>
+    <div class="user-layout">
+        <nav class="user-navbar"></nav>
+
+        <main class="user-main">
+            <div class="user-container">
+                <div class="page-header">
+                    <h2 class="page-title">My Reservations</h2>
+                    <p class="page-description">View your vaccination reservations</p>
+                </div>
+
+                <div id="reservations-table"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/navigation.js"></script>
+    <script>
+        initUserNavbar();
+
+        // For demo, show all reservations (in real app, filter by current user)
+        const userReservations = mockReservations;
+
+        const columns = [
+            { key: 'vaccine_name', label: 'Vaccine' },
+            { key: 'center_name', label: 'Center' },
+            { key: 'reservation_date', label: 'Date' },
+            { key: 'reservation_time', label: 'Time' },
+            { key: 'dose_number', label: 'Dose #' },
+            {
+                key: 'status',
+                label: 'Status',
+                render: (res) => `<span class="badge badge-${res.status}">${res.status}</span>`
+            },
+            {
+                key: 'actions',
+                label: 'Actions',
+                render: (res) => `
+          <div class="table-actions">
+            <a href="reservation-detail.html?id=${res.id}" class="btn btn-sm btn-secondary">View Details</a>
+          </div>
+        `
+            }
+        ];
+
+        renderTable('reservations-table', userReservations, columns);
+    </script>
+</body>
+
+</html>

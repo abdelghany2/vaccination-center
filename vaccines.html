@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vaccines - User</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/layouts.css">
+</head>
+
+<body>
+    <div class="user-layout">
+        <nav class="user-navbar"></nav>
+
+        <main class="user-main">
+            <div class="user-container">
+                <div class="page-header">
+                    <h2 class="page-title">Available Vaccines</h2>
+                    <p class="page-description">Browse available vaccines and their information</p>
+                </div>
+
+                <div class="grid grid-cols-1 md-grid-cols-2 gap-6" id="vaccines-grid">
+                    <!-- Vaccines will be rendered here -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/navigation.js"></script>
+    <script>
+        initUserNavbar();
+
+        // Render vaccines
+        const vaccinesGrid = document.getElementById('vaccines-grid');
+
+        mockVaccines.forEach(vaccine => {
+            const vaccineCard = `
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">${vaccine.name}</h3>
+            <p class="card-description">${vaccine.manufacturer}</p>
+          </div>
+          <div class="card-content">
+            <div class="mb-3">
+              <p class="text-sm text-muted mb-1">
+                <span class="font-medium">Number of Doses:</span> ${vaccine.doses}
+              </p>
+              <p class="text-sm text-muted mb-1">
+                <span class="font-medium">Interval:</span> ${vaccine.interval ? vaccine.interval + ' days' : 'N/A'}
+              </p>
+            </div>
+            <p class="text-sm">${vaccine.description}</p>
+          </div>
+        </div>
+      `;
+
+            vaccinesGrid.innerHTML += vaccineCard;
+        });
+    </script>
+</body>
+
+</html>

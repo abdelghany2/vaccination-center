@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Details - Super Admin</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/layouts.css">
+</head>
+
+<body>
+    <div class="admin-layout">
+        <aside class="admin-sidebar"></aside>
+
+        <main class="admin-main">
+            <div class="admin-content">
+                <div class="page-header">
+                    <h2 class="page-title">User Details</h2>
+                    <div class="page-actions">
+                        <a href="end-users.html" class="btn btn-secondary">Back to Users</a>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 gap-6">
+                    <!-- User Information Card -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">User Information</h3>
+                        </div>
+                        <div class="card-content">
+                            <div id="user-info" class="grid grid-cols-2 gap-4">
+                                <!-- User info will be rendered here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Reservation History Card -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Reservation History</h3>
+                        </div>
+                        <div class="card-content">
+                            <div id="reservations-table"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/navigation.js"></script>
+    <script>
+        initSidebar('super-admin');
+
+        // Load user data
+        const userId = getQueryParam('id');
+        const user = getUserById(userId);
+
+        if (!user) {
+            alert('User not found');
+            window.location.href = 'end-users.html';
+        }
+
+        // Render user info
+        const userInfo = document.getElementById('user-info');
+        userInfo.innerHTML = `
+      <div>
+        <p class="text-sm text-muted">Full Name</p>
+        <p class="font-semibold">${user.full_name}</p>
+      </div>
+      <div>
+        <p class="text-sm text-muted">Email</p>
+        <p class="font-semibold">${user.email}</p>
+      </div>
+      <div>
+        <p class="text-sm text-muted">Phone Number</p>
+        <p class="font-semibold">${user.phone_number}</p>
+      </div>
+      <div>
+        <p class="text-sm text-muted">Age</p>
+        <p class="font-semibold">${user.age}</p>
+      </div>
+      <div>
+        <p class="text-sm text-muted">National ID</p>
+        <p class="font-semibold">${user.national_id}</p>
+      </div>
+    `;
+
+        // Get user's reservations
+        const userReservations = mockReservations.filter(r => r.user_id === userId);
+
+        if (userReservations.length > 0) {
+            const columns = [
+                { key: 'vaccine_name', label: 'Vaccine' },
+                { key: 'center_name', label: 'Center' },
+                { key: 'reservation_date', label: 'Date' },
+                { key: 'reservation_time', label: 'Time' },
+                {
+                    key: 'status',
+                    label: 'Status',
+                    render: (res) => `<span class="badge badge-${res.status}">${res.status}</span>`
+                }
+            ];
+
+            renderTable('reservations-table', userReservations, columns);
+        } else {
+            document.getElementById('reservations-table').innerHTML = `
+        <div class="empty-state">
+          <p class="empty-state-description">No reservations found</p>
+        </div>
+      `;
+        }
+    </script>
+</body>
+
+</html>

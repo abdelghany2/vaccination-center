@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schedule - Center Admin</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/layouts.css">
+</head>
+
+<body>
+    <div class="admin-layout">
+        <aside class="admin-sidebar"></aside>
+
+        <main class="admin-main">
+            <div class="admin-content">
+                <div class="page-header">
+                    <h2 class="page-title">Schedule</h2>
+                    <p class="page-description">View reservation schedule</p>
+                </div>
+
+                <div class="card mb-6">
+                    <div class="card-content">
+                        <div class="form-group">
+                            <label for="filterDate" class="form-label">Filter by Date</label>
+                            <input type="date" id="filterDate" class="form-input" style="max-width: 300px;">
+                        </div>
+                    </div>
+                </div>
+
+                <div id="schedule-table"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/navigation.js"></script>
+    <script>
+        initSidebar('center-admin');
+
+        function renderSchedule(filterDate = null) {
+            let reservations = mockReservations;
+
+            if (filterDate) {
+                reservations = reservations.filter(r => r.reservation_date === filterDate);
+            }
+
+            // Sort by time
+            reservations.sort((a, b) => a.reservation_time.localeCompare(b.reservation_time));
+
+            const columns = [
+                { key: 'reservation_time', label: 'Time' },
+                { key: 'user_name', label: 'User' },
+                { key: 'vaccine_name', label: 'Vaccine' },
+                { key: 'dose_number', label: 'Dose #' },
+                {
+                    key: 'status',
+                    label: 'Status',
+                    render: (res) => `<span class="badge badge-${res.status}">${res.status}</span>`
+                }
+            ];
+
+            renderTable('schedule-table', reservations, columns);
+        }
+
+        // Initial render
+        renderSchedule();
+
+        // Filter by date
+        document.getElementById('filterDate').addEventListener('change', function (e) {
+            renderSchedule(e.target.value);
+        });
+    </script>
+</body>
+
+</html>

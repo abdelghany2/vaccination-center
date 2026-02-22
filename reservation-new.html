@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Reservation - User</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/layouts.css">
+</head>
+
+<body>
+    <div class="user-layout">
+        <nav class="user-navbar"></nav>
+
+        <main class="user-main">
+            <div class="user-container">
+                <div class="page-header">
+                    <h2 class="page-title">Make a Reservation</h2>
+                    <p class="page-description">Book your vaccination appointment</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-content">
+                        <form id="reservation-form">
+                            <div class="form-group">
+                                <label for="centerId" class="form-label">Vaccination Center *</label>
+                                <select id="centerId" class="form-select" required>
+                                    <option value="">Select a center</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="vaccineId" class="form-label">Vaccine *</label>
+                                <select id="vaccineId" class="form-select" required>
+                                    <option value="">Select a vaccine</option>
+                                </select>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="form-group">
+                                    <label for="reservationDate" class="form-label">Date *</label>
+                                    <input type="date" id="reservationDate" class="form-input" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="reservationTime" class="form-label">Time *</label>
+                                    <input type="time" id="reservationTime" class="form-input" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="doseNumber" class="form-label">Dose Number *</label>
+                                <select id="doseNumber" class="form-select" required>
+                                    <option value="1">Dose 1</option>
+                                    <option value="2">Dose 2</option>
+                                    <option value="3">Dose 3</option>
+                                </select>
+                            </div>
+
+                            <div class="flex gap-3">
+                                <button type="submit" class="btn btn-primary">Create Reservation</button>
+                                <a href="home.html" class="btn btn-secondary">Cancel</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/navigation.js"></script>
+    <script>
+        initUserNavbar();
+
+        // Populate centers dropdown
+        const centerSelect = document.getElementById('centerId');
+        mockCenters.forEach(center => {
+            const option = document.createElement('option');
+            option.value = center.id;
+            option.textContent = center.name;
+            centerSelect.appendChild(option);
+        });
+
+        // Populate vaccines dropdown
+        const vaccineSelect = document.getElementById('vaccineId');
+        mockVaccines.forEach(vaccine => {
+            const option = document.createElement('option');
+            option.value = vaccine.id;
+            option.textContent = vaccine.name;
+            vaccineSelect.appendChild(option);
+        });
+
+        // Pre-select center if provided in URL
+        const preSelectedCenter = getQueryParam('center_id');
+        if (preSelectedCenter) {
+            centerSelect.value = preSelectedCenter;
+        }
+
+        // Set minimum date to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('reservationDate').setAttribute('min', today);
+
+        document.getElementById('reservation-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            alert('Reservation created successfully (demo only)');
+            window.location.href = 'reservations.html';
+        });
+    </script>
+</body>
+
+</html>

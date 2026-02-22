@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add City - Super Admin</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/layouts.css">
+</head>
+
+<body>
+    <div class="admin-layout">
+        <aside class="admin-sidebar"></aside>
+
+        <main class="admin-main">
+            <div class="admin-content">
+                <div class="page-header">
+                    <h2 class="page-title">Add City</h2>
+                    <p class="page-description">Create a new city in the system</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-content">
+                        <form id="city-form">
+                            <div class="form-group">
+                                <label for="cityName" class="form-label">City Name *</label>
+                                <input type="text" id="cityName" name="cityName" class="form-input"
+                                    placeholder="Enter city name" required>
+                            </div>
+
+                            <div class="flex gap-3">
+                                <button type="submit" class="btn btn-primary">Create City</button>
+                                <a href="cities.html" class="btn btn-secondary">Cancel</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/navigation.js"></script>
+    <script>
+        initSidebar('super-admin');
+
+        document.getElementById('city-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            alert('City created successfully (demo only)');
+            window.location.href = 'cities.html';
+        });
+    </script>
+</body>
+
+</html>

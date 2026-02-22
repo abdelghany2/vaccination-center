@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Vaccine - Super Admin</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/layouts.css">
+</head>
+
+<body>
+    <div class="admin-layout">
+        <aside class="admin-sidebar"></aside>
+
+        <main class="admin-main">
+            <div class="admin-content">
+                <div class="page-header">
+                    <h2 class="page-title">Add Vaccine</h2>
+                    <p class="page-description">Create a new vaccine</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-content">
+                        <form id="vaccine-form">
+                            <div class="form-group">
+                                <label for="vaccineName" class="form-label">Vaccine Name *</label>
+                                <input type="text" id="vaccineName" class="form-input" placeholder="e.g., COVID-19"
+                                    required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="manufacturer" class="form-label">Manufacturer *</label>
+                                <input type="text" id="manufacturer" class="form-input" placeholder="e.g., Pfizer"
+                                    required>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="form-group">
+                                    <label for="doses" class="form-label">Number of Doses *</label>
+                                    <input type="number" id="doses" class="form-input" placeholder="1" min="1" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="interval" class="form-label">gap (days)</label>
+                                    <input type="number" id="interval" class="form-input" placeholder="0" min="0">
+                                    <p class="form-help">Days between doses (0 if single dose)</p>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="description" class="form-label">Precautions *</label>
+                                <textarea id="description" class="form-textarea" placeholder="Enter vaccine precautions"
+                                    required></textarea>
+                            </div>
+
+                            <div class="flex gap-3">
+                                <button type="submit" class="btn btn-primary">Create Vaccine</button>
+                                <a href="vaccines.html" class="btn btn-secondary">Cancel</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/navigation.js"></script>
+    <script>
+        initSidebar('super-admin');
+
+        document.getElementById('vaccine-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            alert('Vaccine created successfully (demo only)');
+            window.location.href = 'vaccines.html';
+        });
+    </script>
+</body>
+
+</html>

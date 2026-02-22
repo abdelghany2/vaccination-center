@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Super Admin</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/layouts.css">
+</head>
+
+<body>
+    <div class="admin-layout">
+        <aside class="admin-sidebar"></aside>
+
+        <main class="admin-main">
+            <div class="admin-content">
+                <div class="page-header">
+                    <h2 class="page-title">Dashboard</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md-grid-cols-2 lg-grid-cols-4" id="stats-container">
+                    <!-- Stats will be rendered here -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/navigation.js"></script>
+    <script>
+        // Initialize sidebar
+        initSidebar('super-admin');
+
+        // Render stats
+        const statsContainer = document.getElementById('stats-container');
+
+        const stats = [
+            {
+                title: 'Vaccination Centers',
+                value: mockCenters.length,
+                icon: '🏥'
+            },
+            {
+                title: 'Vaccines',
+                value: mockVaccines.length,
+                icon: '💉'
+            },
+            {
+                title: 'Cities',
+                value: mockCities.length,
+                icon: '🏙️'
+            },
+            {
+                title: 'Users',
+                value: mockEndUsers.length,
+                icon: '👥'
+            }
+        ];
+
+        stats.forEach(stat => {
+            const statCard = `
+        <div class="stat-card">
+          <div class="stat-card-content">
+            <div class="stat-card-info">
+              <p class="stat-card-label">${stat.title}</p>
+              <p class="stat-card-value">${stat.value}</p>
+            </div>
+            <div class="stat-card-icon">
+              <span style="font-size: 1.5rem;">${stat.icon}</span>
+            </div>
+          </div>
+        </div>
+      `;
+            statsContainer.innerHTML += statCard;
+        });
+    </script>
+</body>
+
+</html>

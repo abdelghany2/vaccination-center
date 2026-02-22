@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservation Details - User</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/layouts.css">
+</head>
+
+<body>
+    <div class="user-layout">
+        <nav class="user-navbar"></nav>
+
+        <main class="user-main">
+            <div class="user-container">
+                <div class="page-header">
+                    <h2 class="page-title">Reservation Details</h2>
+                    <div class="page-actions">
+                        <a href="reservations.html" class="btn btn-secondary">Back to Reservations</a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Reservation Information</h3>
+                    </div>
+                    <div class="card-content">
+                        <div id="reservation-info" class="grid grid-cols-2 gap-4 mb-6">
+                            <!-- Reservation info will be rendered here -->
+                        </div>
+
+                        <div id="cancel-section">
+                            <!-- Cancel button will be shown if status is pending -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/navigation.js"></script>
+    <script>
+        initUserNavbar();
+
+        // Load reservation data
+        const reservationId = getQueryParam('id');
+        const reservation = getReservationById(reservationId);
+
+        if (!reservation) {
+            alert('Reservation not found');
+            window.location.href = 'reservations.html';
+        }
+
+        // Render reservation info
+        const reservationInfo = document.getElementById('reservation-info');
+        reservationInfo.innerHTML = `
+      <div>
+        <p class="text-sm text-muted">Vaccine</p>
+        <p class="font-semibold">${reservation.vaccine_name}</p>
+      </div>
+      <div>
+        <p class="text-sm text-muted">Center</p>
+        <p class="font-semibold">${reservation.center_name}</p>
+      </div>
+      <div>
+        <p class="text-sm text-muted">Date</p>
+        <p class="font-semibold">${reservation.reservation_date}</p>
+      </div>
+      <div>
+        <p class="text-sm text-muted">Time</p>
+        <p class="font-semibold">${reservation.reservation_time}</p>
+      </div>
+      <div>
+        <p class="text-sm text-muted">Dose Number</p>
+        <p class="font-semibold">${reservation.dose_number}</p>
+      </div>
+      <div>
+        <p class="text-sm text-muted">Status</p>
+        <p><span class="badge badge-${reservation.status}">${reservation.status}</span></p>
+      </div>
+    `;
+
+        // Show cancel button if pending, or download if completed and uploaded
+        const actionsContainer = document.getElementById('cancel-section'); // Reusing this container or we can rename it
+
+        if (reservation.status === 'pending') {
+            actionsContainer.innerHTML = `
+                <button onclick="cancelReservation()" class="btn btn-destructive">Cancel Reservation</button>
+            `;
+        } else if (reservation.status === 'completed' && reservation.certificate_uploaded) {
+            actionsContainer.innerHTML = `
+                <button onclick="downloadCertificate()" class="btn btn-primary">
+                    <span style="font-size: 1.2em; margin-right: 5px;">⬇️</span> Download Certificate
+                </button>
+            `;
+        }
+
+        function cancelReservation() {
+            if (confirm('Are you sure you want to cancel this reservation?')) {
+                alert('Reservation cancelled successfully (demo only)');
+                window.location.href = 'reservations.html';
+            }
+        }
+
+        function downloadCertificate() {
+            // Mock download behavior
+            alert('Downloading vaccination certificate...');
+            // In a real app, this would trigger a file download
+        }
+    </script>
+</body>
+
+</html>
